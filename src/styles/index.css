@@ -1,0 +1,199 @@
+/* ==========================================================================
+   VoteWise — Premium Civic-Tech Design System
+   "Obsidian & Pearl" (High-Fidelity Modernity)
+   ========================================================================== */
+
+:root {
+  /* --- Typography: Plus Jakarta Sans (Modern Geometric) --- */
+  --font-family-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-family-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  
+  /* Premium Type Scale */
+  --text-hero: 64px;
+  --text-section: 40px;
+  --text-card: 24px;
+  --text-body: 16px;
+  --text-caption: 14px;
+
+  /* Line Heights & Tracking */
+  --line-height-body: 1.625;
+  --line-height-heading: 1.15;
+  --tracking-tight: -0.02em;
+  --tracking-caps: 0.05em;
+
+  /* Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extra: 800;
+
+  /* --- Color Palette: Premium Obsidian --- */
+  --color-primary: #0B1120; /* Deep Obsidian */
+  --color-primary-soft: rgba(11, 17, 32, 0.04);
+  --color-bg: #F8FAFC; /* Pearl Background */
+  --color-surface: #FFFFFF; /* Pure White */
+  
+  /* Saffron Accents (Electric) */
+  --color-accent: #FF7E33; /* Vibrant Electric Saffron */
+  --color-accent-hover: #EA6A1C;
+  --color-accent-gradient: linear-gradient(135deg, #FF7E33 0%, #FF5C00 100%);
+  
+  /* Text Colors */
+  --color-text-body: #334155; 
+  --color-text-muted: #64748B;
+  --color-text-inverse: #FFFFFF;
+
+  /* UI Colors */
+  --color-border: #E2E8F0;
+  --color-border-hover: #CBD5E1;
+  --color-success: #10B981;
+  --color-error: #F43F5E;
+
+  /* --- Spacing System (Sophisticated Rhythm) --- */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 80px;
+
+  /* --- Elevation & Radii (Premium Floating System) --- */
+  --radius-sm: 8px;
+  --radius-md: 14px; /* Buttons */
+  --radius-lg: 24px; /* Cards */
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 1px 2px rgba(11, 17, 32, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(11, 17, 32, 0.1), 0 2px 4px -1px rgba(11, 17, 32, 0.06);
+  --shadow-lg: 0 20px 25px -5px rgba(11, 17, 32, 0.1), 0 10px 10px -5px rgba(11, 17, 32, 0.04);
+  --shadow-premium: 0 25px 50px -12px rgba(11, 17, 32, 0.15);
+  --shadow-card-hover: 0 35px 60px -15px rgba(11, 17, 32, 0.2);
+  
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #FF7E33;
+
+  /* Layout */
+  --max-content-width: 1200px;
+  --chat-max-width: 800px;
+  --header-height: 80px;
+}
+
+/* --- Entrance Animations --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ==========================================================================
+   Global Reset & Base Styles
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family-sans);
+  font-size: var(--text-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-body);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-serif);
+  line-height: var(--line-height-heading);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+}
+
+h1 { font-size: var(--text-hero); }
+h2 { font-size: var(--text-section); }
+h3 { font-size: var(--text-card); }
+
+p {
+  margin-bottom: var(--space-2);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-accent);
+  color: white;
+  padding: 8px;
+  z-index: 1000;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* --- Utility --- */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+.text-center { text-align: center; }
+.text-sm { font-size: var(--font-size-sm); }
+.text-muted { color: var(--color-text-secondary); }

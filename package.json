@@ -1,0 +1,24 @@
+{
+  "name": "votewise",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "VoteWise — Interactive Election Process Education Assistant",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src/"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "vite": "^8.0.10",
+    "vitest": "^3.1.0"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}

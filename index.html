@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VoteWise — Aapka chunav saathi. An interactive assistant that helps every Indian citizen understand the election process, voter registration, and their democratic rights." />
+  <meta name="theme-color" content="#1A2E4A" />
+  <meta property="og:title" content="VoteWise — India Election Education Assistant" />
+  <meta property="og:description" content="Understand voter registration, polling booths, EVM voting, and your democratic rights — powered by AI, built for India's 970 million voters." />
+  <meta property="og:type" content="website" />
+  <title>VoteWise — Aapka Chunav Saathi</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  
+  <!-- Fonts: Plus Jakarta Sans (Premium Sans-Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="app">
+    <!-- Header -->
+    <header class="app-header" role="banner">
+      <div class="app-header-container">
+        <!-- Left: Logo -->
+        <div class="app-logo">
+          <span class="app-logo-text">VoteWise</span>
+        </div>
+
+        <!-- Center: Navigation Links -->
+        <nav class="header-nav" id="header-nav" role="tablist" aria-label="Main navigation">
+          <button class="nav-tab active" role="tab" aria-selected="true" aria-controls="panel-home" id="tab-home" data-t="nav_home">Home</button>
+          <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-chat" id="tab-chat" data-t="nav_chat">Saathi AI</button>
+          <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-timeline" id="tab-timeline" data-t="nav_timeline">Timeline</button>
+          <button class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-booth" id="tab-booth" data-t="nav_booth">My Booth</button>
+        </nav>
+
+        <!-- Right: Utilities -->
+        <div class="header-utils">
+          <div class="language-switcher">
+            <span class="sr-only">Select Language</span>
+            <select id="lang-select" aria-label="Select language">
+              <option value="English">English</option>
+              <option value="Hindi">हिंदी (Hindi)</option>
+              <option value="Marathi">मराठी (Marathi)</option>
+              <option value="Bengali">বাংলা (Bengali)</option>
+              <option value="Telugu">తెలుగు (Telugu)</option>
+              <option value="Tamil">தமிழ் (Tamil)</option>
+            </select>
+          </div>
+          <div class="a11y-controls" id="a11y-controls" aria-label="Accessibility controls"></div>
+          
+          <!-- Hamburger for Mobile -->
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Tricolor Strip -->
+    <div class="tricolor-strip" aria-hidden="true"></div>
+
+    <!-- Main Content -->
+    <main class="app-main" id="main-content">
+      <!-- Home Panel -->
+      <div class="tab-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+        <div id="home-root"></div>
+      </div>
+
+      <!-- Chat Panel -->
+      <div class="tab-panel hidden" id="panel-chat" role="tabpanel" aria-labelledby="tab-chat">
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages" role="log" aria-label="Chat messages" aria-live="polite"></div>
+          <div id="quick-actions-area"></div>
+          <div class="chat-input-area">
+            <div class="chat-input-wrapper">
+              <label for="chat-input" class="sr-only">Type your question about elections</label>
+              <input
+                type="text"
+                id="chat-input"
+                class="chat-input"
+                placeholder="Chunav ke baare mein kuch bhi poochiye..."
+                autocomplete="off"
+              />
+              <button class="mic-btn" id="mic-btn" aria-label="Use voice input" title="Speak your question">
+                Voice
+              </button>
+              <button class="send-btn" id="send-btn" aria-label="Send message" disabled>
+                Send
+              </button>
+            </div>
+            <div class="trust-bar" id="chat-trust-bar">
+              VoteWise is a nonpartisan educational platform. Always verify information with ECI: <a href="https://eci.gov.in" target="_blank" rel="noopener">eci.gov.in</a> • Helpline: <strong>1950</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline Panel -->
+      <div class="tab-panel hidden" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline">
+        <div id="timeline-root"></div>
+      </div>
+      
+      <!-- Booth Panel -->
+      <div class="tab-panel hidden" id="panel-booth" role="tabpanel" aria-labelledby="tab-booth">
+        <div class="booth-guide-container container">
+          <div class="booth-guide-card card">
+            <div class="booth-guide-header">
+              <h2>Find Your Polling Station</h2>
+              <p>Locate exactly where you need to vote on Election Day using your EPIC Number.</p>
+            </div>
+            
+            <div class="epic-explanation">
+              <div class="epic-img-placeholder">
+                <div class="epic-mock">
+                  <div class="epic-mock-header">ELECTION COMMISSION OF INDIA</div>
+                  <div class="epic-mock-id">DEF1234567</div>
+                  <div class="epic-mock-photo"></div>
+                </div>
+              </div>
+              <div class="epic-details">
+                <h3>What is an EPIC Number?</h3>
+                <p>EPIC stands for <strong>Electors Photo Identification Card</strong>. It is your official Voter ID number.</p>
+                <ul>
+                  <li>It is a unique 10-character alphanumeric code.</li>
+                  <li>Usually found at the top right or center of your Voter ID card.</li>
+                  <li>Example formats: <code>DEF1234567</code></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="booth-action">
+              <div class="trust-badge">
+                <span aria-hidden="true">🛡️</span> Secure ECI Portal
+              </div>
+              <p>You will be redirected to the official Election Commission of India Electoral Search portal.</p>
+              <a href="https://electoralsearch.eci.gov.in/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large">
+                Search on ECI Portal ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="app-footer"></footer>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+/* ==========================================================================
+   Accessibility Overrides — Indian Vernacular Design
+   ========================================================================== */
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* --- Font Size Scaling --- */
+.font-size-large {
+  font-size: 18px;
+}
+
+.font-size-large .message-bubble {
+  font-size: var(--font-size-base);
+}
+
+.font-size-large .step-detail,
+.font-size-large .option-desc {
+  font-size: var(--font-size-sm);
+}
+
+.font-size-large .onboarding-title {
+  font-size: var(--font-size-3xl);
+}
+
+/* --- Skip Navigation --- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  background: var(--color-saffron);
+  color: white;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-md);
+  z-index: 999;
+  font-weight: var(--font-weight-semibold);
+}
+.skip-link:focus {
+  top: var(--space-4);
+}
