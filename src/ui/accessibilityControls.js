@@ -14,7 +14,7 @@ export function renderAccessibilityControls() {
       aria-pressed="false"
       title="Larger text"
     >
-      <span class="a11y-icon">A+</span>
+      <span class="a11y-icon">Aa</span>
       <span class="a11y-label">Text</span>
     </button>
     <button
@@ -24,7 +24,7 @@ export function renderAccessibilityControls() {
       aria-pressed="false"
       title="Reduced motion"
     >
-      <span class="a11y-icon">⏸</span>
+      <span class="a11y-icon">◈</span>
       <span class="a11y-label">Motion</span>
     </button>
   `;

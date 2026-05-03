@@ -20,11 +20,6 @@ export function renderFooter() {
             Empowering every Indian citizen with nonpartisan, AI-assisted election education. 
             Built to strengthen democracy through awareness.
           </p>
-          <div class="footer-socials">
-            <span class="social-placeholder">Twitter</span>
-            <span class="social-placeholder">LinkedIn</span>
-            <span class="social-placeholder">GitHub</span>
-          </div>
         </div>
 
         <!-- Column 2: Navigation -->

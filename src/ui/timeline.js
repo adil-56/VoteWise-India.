@@ -3,7 +3,7 @@
  * Renders election process phases as an expandable vertical timeline.
  */
 
-import { ELECTION_PHASES, getStepsForContext } from '../data/electionSteps.js';
+import { getStepsForContext } from '../data/electionSteps.js';
 
 /**
  * Render the election timeline.
@@ -36,6 +36,11 @@ export function renderTimeline(voterContext = 'learning') {
   });
 }
 
+/**
+ * Renders a single phase of the election process.
+ * @param {object} phase 
+ * @param {number} index 
+ */
 function renderPhase(phase, index) {
   return `
     <div class="timeline-phase" role="listitem">
@@ -52,7 +57,7 @@ function renderPhase(phase, index) {
             <div class="phase-title">${phase.title}</div>
             <div class="phase-timeline-label">${phase.typicalTimeline}</div>
           </div>
-          <span class="phase-chevron" aria-hidden="true">Arrow</span>
+          <span class="phase-chevron" aria-hidden="true"></span>
         </div>
         <div class="phase-description">${phase.description}</div>
         <div class="phase-steps hidden" id="phase-content-${phase.id}">
@@ -64,6 +69,10 @@ function renderPhase(phase, index) {
   `;
 }
 
+/**
+ * Renders a single step within a phase.
+ * @param {object} step 
+ */
 function renderStep(step) {
   return `
     <div class="step-item">
@@ -74,6 +83,10 @@ function renderStep(step) {
   `;
 }
 
+/**
+ * Toggles the expanded state of a phase.
+ * @param {HTMLElement} headerEl 
+ */
 function togglePhase(headerEl) {
   const expanded = headerEl.getAttribute('aria-expanded') === 'true';
   const contentId = headerEl.getAttribute('aria-controls');

@@ -1,7 +1,10 @@
 /**
  * Error Handler
- * Centralized error handling with user-friendly messages.
+ * Centralized error handling with user-friendly, localized messages.
  */
+
+import { t } from '../data/translations.js';
+import { getCurrentLanguage } from '../logic/languageController.js';
 
 /** Error types used across the application. */
 export const ErrorType = {
@@ -15,15 +18,18 @@ export const ErrorType = {
 
 /** Map error to user-friendly message. */
 export function getUserMessage(errorType) {
-  const messages = {
-    [ErrorType.NETWORK]: 'Unable to connect. Please check your internet connection and try again.',
-    [ErrorType.API_KEY]: 'API key is missing or invalid. Please check your configuration.',
-    [ErrorType.RATE_LIMIT]: 'Too many requests. Please wait a moment and try again.',
-    [ErrorType.INVALID_INPUT]: 'Please enter a valid question or message.',
-    [ErrorType.SERVICE_UNAVAILABLE]: 'This service is temporarily unavailable. Please try again later.',
-    [ErrorType.UNKNOWN]: 'Something went wrong. Please try again.',
+  const lang = getCurrentLanguage();
+  const keyMap = {
+    [ErrorType.NETWORK]: 'err_network',
+    [ErrorType.API_KEY]: 'err_api_key',
+    [ErrorType.RATE_LIMIT]: 'err_rate_limit',
+    [ErrorType.INVALID_INPUT]: 'err_invalid_input',
+    [ErrorType.SERVICE_UNAVAILABLE]: 'err_service_unavailable',
+    [ErrorType.UNKNOWN]: 'err_unknown',
   };
-  return messages[errorType] || messages[ErrorType.UNKNOWN];
+  
+  const key = keyMap[errorType] || 'err_unknown';
+  return t(key, lang);
 }
 
 /** Classify an error into an ErrorType. */
@@ -48,7 +54,11 @@ export function classifyError(error) {
   return ErrorType.UNKNOWN;
 }
 
-/** Handle error: log and return user-friendly result. */
+/** 
+ * Handle error: log and return user-friendly result.
+ * @param {Error} error
+ * @param {string} context
+ */
 export function handleError(error, context = '') {
   const type = classifyError(error);
   const userMessage = getUserMessage(type);

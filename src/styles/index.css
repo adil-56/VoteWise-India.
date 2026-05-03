@@ -8,17 +8,19 @@
   --font-family-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-family-serif: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   
-  /* Premium Type Scale */
-  --text-hero: 64px;
-  --text-section: 40px;
+  /* Premium Type Scale - Refined */
+  --text-hero: 56px;
+  --text-section: 38px;
   --text-card: 24px;
-  --text-body: 16px;
-  --text-caption: 14px;
+  --text-body: 17px;
+  --text-sm: 15px;
+  --text-caption: 13px;
 
-  /* Line Heights & Tracking */
-  --line-height-body: 1.625;
-  --line-height-heading: 1.15;
-  --tracking-tight: -0.02em;
+  /* Line Heights & Tracking - Improved */
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+  --tracking-tight: -0.01em;
+  --tracking-tighter: -0.025em;
   --tracking-caps: 0.05em;
 
   /* Weights */
@@ -28,16 +30,17 @@
   --font-weight-bold: 700;
   --font-weight-extra: 800;
 
-  /* --- Color Palette: Premium Obsidian --- */
-  --color-primary: #0B1120; /* Deep Obsidian */
-  --color-primary-soft: rgba(11, 17, 32, 0.04);
-  --color-bg: #F8FAFC; /* Pearl Background */
-  --color-surface: #FFFFFF; /* Pure White */
+  /* --- Color Palette: Premium Obsidian & Pearl --- */
+  --color-primary: #0F172A; /* Slate 900 - More modern than pure black */
+  --color-primary-soft: rgba(15, 23, 42, 0.04);
+  --color-bg: #F8FAFC; 
+  --color-surface: #FFFFFF;
   
-  /* Saffron Accents (Electric) */
-  --color-accent: #FF7E33; /* Vibrant Electric Saffron */
-  --color-accent-hover: #EA6A1C;
-  --color-accent-gradient: linear-gradient(135deg, #FF7E33 0%, #FF5C00 100%);
+  /* Saffron Accents (Refined Electric) */
+  --color-accent: #F97316; /* Tailwind Orange 500 - more standard/premium */
+  --color-accent-hover: #EA580C;
+  --color-accent-soft: rgba(249, 115, 22, 0.1);
+  --color-accent-gradient: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
   
   /* Text Colors */
   --color-text-body: #334155; 
@@ -48,34 +51,35 @@
   --color-border: #E2E8F0;
   --color-border-hover: #CBD5E1;
   --color-success: #10B981;
-  --color-error: #F43F5E;
+  --color-error: #EF4444;
 
-  /* --- Spacing System (Sophisticated Rhythm) --- */
+  /* --- Spacing System (Strict 8px Rhythm) --- */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
   --space-5: 48px;
-  --space-6: 80px;
+  --space-6: 64px;
+  --space-8: 96px;
 
-  /* --- Elevation & Radii (Premium Floating System) --- */
+  /* --- Elevation & Radii (Premium System) --- */
   --radius-sm: 8px;
-  --radius-md: 14px; /* Buttons */
-  --radius-lg: 24px; /* Cards */
+  --radius-md: 12px; /* Buttons */
+  --radius-lg: 20px; /* Cards */
   --radius-full: 9999px;
   
-  --shadow-sm: 0 1px 2px rgba(11, 17, 32, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(11, 17, 32, 0.1), 0 2px 4px -1px rgba(11, 17, 32, 0.06);
-  --shadow-lg: 0 20px 25px -5px rgba(11, 17, 32, 0.1), 0 10px 10px -5px rgba(11, 17, 32, 0.04);
-  --shadow-premium: 0 25px 50px -12px rgba(11, 17, 32, 0.15);
-  --shadow-card-hover: 0 35px 60px -15px rgba(11, 17, 32, 0.2);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -1px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -2px rgba(15, 23, 42, 0.05);
+  --shadow-premium: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
   
-  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #FF7E33;
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #F97316;
 
   /* Layout */
   --max-content-width: 1200px;
   --chat-max-width: 800px;
-  --header-height: 80px;
+  --header-height: 72px; /* Slightly more compact */
 }
 
 /* --- Entrance Animations --- */
@@ -125,6 +129,7 @@ h1, h2, h3, h4, h5, h6 {
   line-height: var(--line-height-heading);
   font-weight: var(--font-weight-bold);
   color: var(--color-primary);
+  letter-spacing: var(--tracking-tighter);
 }
 
 h1 { font-size: var(--text-hero); }
@@ -133,15 +138,18 @@ h3 { font-size: var(--text-card); }
 
 p {
   margin-bottom: var(--space-2);
+  letter-spacing: var(--tracking-tight);
 }
 
 a {
   color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
 }
 a:hover {
   color: var(--color-accent-hover);
+  border-bottom-color: var(--color-accent-hover);
 }
 
 button, input, select {
@@ -195,5 +203,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .gap-3 { gap: var(--space-3); }
 .gap-4 { gap: var(--space-4); }
 .text-center { text-align: center; }
-.text-sm { font-size: var(--font-size-sm); }
-.text-muted { color: var(--color-text-secondary); }
+.text-sm { font-size: var(--text-sm); }
+.text-muted { color: var(--color-text-muted); }

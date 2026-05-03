@@ -3,11 +3,14 @@
  * Typed interface for user context used across the assistant.
  */
 
-/** Default profile for new users. */
+/** 
+ * Creates a default profile for new users. 
+ * @returns {object}
+ */
 export function createDefaultProfile() {
   return {
     voterType: null,     // 'first-time' | 'registered' | 'moved' | 'learning'
-    stateCode: null,     // e.g. 'CA', 'TX'
+    stateCode: null,     // e.g. 'MH', 'UP'
     primaryNeed: null,   // 'register' | 'polling' | 'ballot' | 'timeline' | 'general'
     onboardingComplete: false,
     sessionId: generateSessionId(),
@@ -15,17 +18,30 @@ export function createDefaultProfile() {
   };
 }
 
-/** Update profile with partial values. */
+/** 
+ * Update profile with partial values. 
+ * @param {object} profile
+ * @param {object} updates
+ * @returns {object}
+ */
 export function updateProfile(profile, updates) {
   return { ...profile, ...updates };
 }
 
-/** Check if profile has enough context for personalized responses. */
+/** 
+ * Check if profile has enough context for personalized responses. 
+ * @param {object} profile
+ * @returns {boolean}
+ */
 export function hasMinimalContext(profile) {
   return profile.voterType !== null && profile.stateCode !== null;
 }
 
-/** Get a human-readable summary of the user's context for prompt injection. */
+/** 
+ * Get a human-readable summary of the user's context for prompt injection. 
+ * @param {object} profile
+ * @returns {string}
+ */
 export function getContextSummary(profile) {
   const parts = [];
   if (profile.voterType) {
@@ -53,6 +69,9 @@ export function getContextSummary(profile) {
   return parts.join(' ');
 }
 
+/**
+ * Generates a unique session ID.
+ */
 function generateSessionId() {
   return `session_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }

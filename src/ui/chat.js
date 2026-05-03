@@ -4,19 +4,21 @@
  */
 
 import { escapeHtml } from '../validation/inputSanitizer.js';
+import { t } from '../data/translations.js';
+import { getCurrentLanguage } from '../logic/languageController.js';
 
 const messagesEl = () => document.getElementById('chat-messages');
 const inputEl = () => document.getElementById('chat-input');
 const sendBtnEl = () => document.getElementById('send-btn');
-const micBtnEl = () => document.getElementById('mic-btn');
 
-let isRecording = false;
-let recognition = null;
-
-/** Initialize chat event listeners. */
+/**
+ * Initialize chat event listeners.
+ * @param {function} onSendMessage - Callback for sending messages
+ */
 export function initChat(onSendMessage) {
   const input = inputEl();
   const sendBtn = sendBtnEl();
+  if (!input || !sendBtn) return;
 
   input.addEventListener('input', () => {
     sendBtn.disabled = input.value.trim().length === 0;
@@ -34,57 +36,12 @@ export function initChat(onSendMessage) {
       submitMessage(onSendMessage);
     }
   });
-
-  // Voice Input Setup
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (SpeechRecognition && micBtnEl()) {
-    recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    
-    recognition.onresult = (event) => {
-      const transcript = event.results[0][0].transcript;
-      input.value += (input.value ? ' ' : '') + transcript;
-      sendBtn.disabled = input.value.trim().length === 0;
-      stopRecording();
-    };
-
-    recognition.onerror = () => stopRecording();
-    recognition.onend = () => stopRecording();
-
-    micBtnEl().addEventListener('click', () => {
-      if (isRecording) {
-        stopRecording();
-      } else {
-        startRecording();
-      }
-    });
-  } else if (micBtnEl()) {
-    micBtnEl().style.display = 'none'; // Hide if not supported
-  }
 }
 
-function startRecording() {
-  if (!recognition) return;
-  isRecording = true;
-  micBtnEl().classList.add('recording');
-  micBtnEl().setAttribute('aria-label', 'Stop recording');
-  // Pass current language from logic
-  import('../logic/languageController.js').then(({ getCurrentLanguage }) => {
-    const langMap = { 'English': 'en-IN', 'Hindi': 'hi-IN', 'Marathi': 'mr-IN', 'Bengali': 'bn-IN', 'Telugu': 'te-IN', 'Tamil': 'ta-IN' };
-    recognition.lang = langMap[getCurrentLanguage()] || 'en-IN';
-    recognition.start();
-  });
-}
-
-function stopRecording() {
-  if (!recognition) return;
-  isRecording = false;
-  micBtnEl().classList.remove('recording');
-  micBtnEl().setAttribute('aria-label', 'Use voice input');
-  recognition.stop();
-}
-
+/**
+ * Handles the logic for submitting a user message.
+ * @param {function} onSendMessage 
+ */
 function submitMessage(onSendMessage) {
   const input = inputEl();
   const message = input.value.trim();
@@ -95,24 +52,30 @@ function submitMessage(onSendMessage) {
   onSendMessage(message);
 }
 
-/** Add a message to the chat display. */
+/**
+ * Add a message to the chat display.
+ * @param {string} content - Message text
+ * @param {string} role - 'user' or 'assistant'
+ * @param {string} source - Origin of the data
+ */
 export function addChatMessage(content, role = 'assistant', source = '') {
   const container = messagesEl();
+  if (!container) return;
+
   const messageEl = document.createElement('div');
   messageEl.className = `chat-message ${role}`;
 
-  const avatarEmoji = role === 'assistant' ? '🪷' : '👤';
   const avatarClass = role === 'assistant' ? 'assistant' : 'user';
-
   const formattedContent = role === 'assistant' ? formatMarkdown(content) : escapeHtml(content);
+  const lang = getCurrentLanguage();
 
   let sourceHtml = '';
   if (source && role === 'assistant') {
     const sourceLabels = {
-      'knowledge-base': '📚 Jaankari Base',
-      'gemini': '✨ AI Saathi',
-      'civic-api': '🏛️ Sarkari Data',
-      'fallback': '📋 Offline Guide',
+      'knowledge-base': t('src_knowledge', lang),
+      'gemini': t('src_gemini', lang),
+      'civic-api': t('src_civic', lang),
+      'fallback': t('src_fallback', lang),
       'error': '⚠️ Error',
     };
     sourceHtml = `<div class="message-source">${sourceLabels[source] || source}</div>`;
@@ -120,11 +83,9 @@ export function addChatMessage(content, role = 'assistant', source = '') {
 
   let actionHtml = '';
   if (role === 'assistant') {
-    // Generate unique ID for the text to synthesize
     const msgId = 'msg-' + Date.now();
     actionHtml = `
       <div class="message-actions">
-        <button class="msg-action-btn speak-btn" onclick="window.speakText('${msgId}')" title="Read aloud">Listen</button>
         <button class="msg-action-btn share-btn" onclick="window.shareWhatsApp('${msgId}')" title="Share to WhatsApp">Share</button>
       </div>
     `;
@@ -141,7 +102,7 @@ export function addChatMessage(content, role = 'assistant', source = '') {
   } else {
     messageEl.innerHTML = `
       <div class="message-avatar ${avatarClass}" aria-hidden="true"></div>
-      <div>
+      <div class="message-content-wrapper">
         <div class="message-bubble">${formattedContent}</div>
       </div>
     `;
@@ -154,12 +115,14 @@ export function addChatMessage(content, role = 'assistant', source = '') {
 /** Show typing indicator. */
 export function showTypingIndicator() {
   const container = messagesEl();
+  if (!container) return;
+
   const typingEl = document.createElement('div');
   typingEl.className = 'chat-message assistant';
   typingEl.id = 'typing-indicator';
   typingEl.setAttribute('aria-label', 'Assistant is typing');
   typingEl.innerHTML = `
-    <div class="message-avatar assistant" aria-hidden="true">🪷</div>
+    <div class="message-avatar assistant" aria-hidden="true"></div>
     <div class="message-bubble">
       <div class="typing-indicator">
         <div class="typing-dot"></div>
@@ -178,22 +141,30 @@ export function hideTypingIndicator() {
   if (el) el.remove();
 }
 
-/** Set chat input enabled/disabled. */
+/**
+ * Set chat input enabled/disabled.
+ * @param {boolean} enabled 
+ */
 export function setChatEnabled(enabled) {
   const input = inputEl();
   const sendBtn = sendBtnEl();
+  if (!input || !sendBtn) return;
+
   input.disabled = !enabled;
   if (!enabled) sendBtn.disabled = true;
   if (enabled) input.focus();
 }
 
-/** Simple markdown-to-HTML for assistant messages. */
+/**
+ * Simple markdown-to-HTML parser for assistant messages.
+ * @param {string} text 
+ */
 function formatMarkdown(text) {
   let html = escapeHtml(text);
-  // Bold: **text** or __text__
+  // Bold
   html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
   html = html.replace(/__(.*?)__/g, '<strong>$1</strong>');
-  // Italic: *text* or _text_
+  // Italic
   html = html.replace(/(?<!\*)\*(?!\*)(.*?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
   // Bullet lists
   html = html.replace(/^[•\-]\s+(.+)$/gm, '<li>$1</li>');
@@ -203,23 +174,9 @@ function formatMarkdown(text) {
   return html;
 }
 
-// Attach global functions for inline onClick handlers
-window.speakText = (elementId) => {
-  const text = document.getElementById(elementId)?.innerText;
-  if (!text) return;
-  
-  if (window.speechSynthesis.speaking) {
-    window.speechSynthesis.cancel();
-  }
-  
-  const utterance = new SpeechSynthesisUtterance(text);
-  import('../logic/languageController.js').then(({ getCurrentLanguage }) => {
-    const langMap = { 'English': 'en-IN', 'Hindi': 'hi-IN', 'Marathi': 'mr-IN', 'Bengali': 'bn-IN', 'Telugu': 'te-IN', 'Tamil': 'ta-IN' };
-    utterance.lang = langMap[getCurrentLanguage()] || 'en-IN';
-    window.speechSynthesis.speak(utterance);
-  });
-};
-
+/**
+ * Global helper for WhatsApp sharing.
+ */
 window.shareWhatsApp = (elementId) => {
   const text = document.getElementById(elementId)?.innerText;
   if (!text) return;

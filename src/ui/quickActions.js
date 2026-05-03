@@ -2,13 +2,16 @@
  * Quick Actions Component — India-focused preset questions
  */
 
+import { t } from '../data/translations.js';
+import { getCurrentLanguage } from '../logic/languageController.js';
+
 const QUICK_ACTIONS = [
-  { id: 'qa-register', label: '📋 Voter ID kaise banaye?', query: 'How do I register to vote in India?' },
-  { id: 'qa-check', label: '🔍 Voter list mein naam check karo', query: 'How can I check if my name is on the voter list?' },
-  { id: 'qa-polling', label: '📍 Mera polling booth kahan hai?', query: 'Where is my polling booth?' },
-  { id: 'qa-evm', label: '🗳️ EVM pe vote kaise dein?', query: 'How does EVM voting work?' },
-  { id: 'qa-nota', label: '❌ NOTA kya hota hai?', query: 'What is NOTA and when should I use it?' },
-  { id: 'qa-rights', label: '⚖️ Mera voting right', query: 'What are my voting rights in India?' },
+  { id: 'qa-register', key: 'qa_register' },
+  { id: 'qa-check', key: 'qa_check' },
+  { id: 'qa-polling', key: 'qa_polling' },
+  { id: 'qa-evm', key: 'qa_evm' },
+  { id: 'qa-nota', key: 'qa_nota' },
+  { id: 'qa-rights', key: 'qa_rights' },
 ];
 
 /**
@@ -17,16 +20,24 @@ const QUICK_ACTIONS = [
  */
 export function renderQuickActions(onSelect) {
   const container = document.getElementById('quick-actions-area');
+  if (!container) return;
+
+  const lang = getCurrentLanguage();
+
   container.innerHTML = `
     <div class="quick-actions" role="group" aria-label="Common questions">
-      ${QUICK_ACTIONS.map((qa) => `
-        <button
-          class="quick-action-btn"
-          id="${qa.id}"
-          data-query="${qa.query}"
-          aria-label="${qa.query}"
-        >${qa.label}</button>
-      `).join('')}
+      ${QUICK_ACTIONS.map((qa) => {
+        const label = t(qa.key, lang);
+        const query = t(qa.key + '_query', lang);
+        return `
+          <button
+            class="quick-action-btn"
+            id="${qa.id}"
+            data-query="${query}"
+            aria-label="${query}"
+          >${label}</button>
+        `;
+      }).join('')}
     </div>
   `;
 
